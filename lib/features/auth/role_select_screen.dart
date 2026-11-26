@@ -31,16 +31,23 @@ class RoleSelectScreen extends ConsumerWidget {
                     child: const Text('S', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800)),
                   ),
                   const SizedBox(width: 10),
-                  const Text('SwiftBite', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppTheme.textPrimary)),
+                  const Expanded(
+                    child: Text('SwiftBite', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppTheme.textPrimary), overflow: TextOverflow.ellipsis),
+                  ),
                 ],
               ),
               const SizedBox(height: 40),
-              Text('A special dish\nprepared for you',
-                  style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                        fontSize: 44,
-                        height: 1.05,
-                        color: AppTheme.textPrimary,
-                      )),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final headlineSize = constraints.maxWidth < 400 ? 32.0 : 44.0;
+                  return Text('A special dish\nprepared for you',
+                      style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                            fontSize: headlineSize,
+                            height: 1.05,
+                            color: AppTheme.textPrimary,
+                          ));
+                },
+              ),
               const SizedBox(height: 12),
               Text('Real-time food delivery with live tracking. Order, track, enjoy.',
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: AppTheme.textSecondary)),

@@ -25,7 +25,7 @@ class RestaurantDetailScreen extends ConsumerWidget {
             expandedHeight: 160,
             backgroundColor: AppTheme.card,
             flexibleSpace: FlexibleSpaceBar(
-              title: Text(restaurant.name, style: const TextStyle(color: AppTheme.ink, fontWeight: FontWeight.w700)),
+              title: Text(restaurant.name, style: const TextStyle(color: AppTheme.ink, fontWeight: FontWeight.w700), maxLines: 1, overflow: TextOverflow.ellipsis),
               background: Container(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
@@ -124,9 +124,9 @@ class _MenuItemCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(item.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                  Text(item.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700), maxLines: 1, overflow: TextOverflow.ellipsis),
                   const SizedBox(height: 2),
-                  Text(item.description, style: TextStyle(fontSize: 12, color: AppTheme.muted)),
+                  Text(item.description, style: TextStyle(fontSize: 12, color: AppTheme.muted), maxLines: 2, overflow: TextOverflow.ellipsis),
                   const SizedBox(height: 6),
                   Text('₹${item.price.toStringAsFixed(0)}', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppTheme.primary)),
                 ],

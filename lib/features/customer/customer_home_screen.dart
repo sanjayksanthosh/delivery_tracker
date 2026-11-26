@@ -54,21 +54,24 @@ class _CustomerHomeScreenState extends ConsumerState<CustomerHomeScreen> {
             child: Row(
               children: [
                 _IconBtn(icon: Icons.menu, onTap: () {}),
-                const Spacer(),
-                Row(
-                  children: [
-                    Container(
-                      width: 32,
-                      height: 32,
-                      decoration: BoxDecoration(color: AppTheme.primaryOrange, borderRadius: BorderRadius.circular(8)),
-                      alignment: Alignment.center,
-                      child: const Text('S', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800)),
-                    ),
-                    const SizedBox(width: 6),
-                    const Text('SwiftBite', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppTheme.textPrimary)),
-                  ],
+                Expanded(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Container(
+                        width: 32,
+                        height: 32,
+                        decoration: BoxDecoration(color: AppTheme.primaryOrange, borderRadius: BorderRadius.circular(8)),
+                        alignment: Alignment.center,
+                        child: const Text('S', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800)),
+                      ),
+                      const SizedBox(width: 6),
+                      const Flexible(
+                        child: Text('SwiftBite', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppTheme.textPrimary), overflow: TextOverflow.ellipsis),
+                      ),
+                    ],
+                  ),
                 ),
-                const Spacer(),
                 _IconBtn(icon: Icons.notifications_none, onTap: () {}),
               ],
             ),
@@ -80,42 +83,49 @@ class _CustomerHomeScreenState extends ConsumerState<CustomerHomeScreen> {
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
             child: GestureDetector(
               onTap: _scrollToRestaurants,
-              child: Container(
-                height: 180,
-                decoration: BoxDecoration(
-                  color: AppTheme.primaryYellow,
-                  borderRadius: BorderRadius.circular(AppTheme.rXl),
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: Stack(
-                  children: [
-                    Positioned(
-                      right: -20,
-                      bottom: -20,
-                      child: Text('🍔', style: TextStyle(fontSize: 160, color: Colors.white.withValues(alpha: 0.3))),
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final compact = constraints.maxWidth < 400;
+                  final titleSize = compact ? 22.0 : 26.0;
+                  final emojiSize = compact ? 120.0 : 160.0;
+                  return Container(
+                    height: 180,
+                    decoration: BoxDecoration(
+                      color: AppTheme.primaryYellow,
+                      borderRadius: BorderRadius.circular(AppTheme.rXl),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Text('A special dish\nprepared for you',
-                              style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: AppTheme.textPrimary, height: 1.1)),
-                          const SizedBox(height: 8),
-                          Text('Discover the best food near you',
-                              style: TextStyle(fontSize: 13, color: AppTheme.textSecondary)),
-                          const SizedBox(height: 12),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                            decoration: BoxDecoration(color: AppTheme.darkButton, borderRadius: BorderRadius.circular(999)),
-                            child: const Text('Order now', style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600)),
+                    clipBehavior: Clip.antiAlias,
+                    child: Stack(
+                      children: [
+                        Positioned(
+                          right: -20,
+                          bottom: -20,
+                          child: Text('🍔', style: TextStyle(fontSize: emojiSize, color: Colors.white.withValues(alpha: 0.3))),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.all(compact ? 18 : 24),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text('A special dish\nprepared for you',
+                                  style: TextStyle(fontSize: titleSize, fontWeight: FontWeight.w800, color: AppTheme.textPrimary, height: 1.1)),
+                              const SizedBox(height: 8),
+                              Text('Discover the best food near you',
+                                  style: TextStyle(fontSize: 13, color: AppTheme.textSecondary)),
+                              const SizedBox(height: 12),
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                                decoration: BoxDecoration(color: AppTheme.darkButton, borderRadius: BorderRadius.circular(999)),
+                                child: const Text('Order now', style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600)),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
+                  );
+                },
               ),
             ),
           ),
@@ -352,23 +362,39 @@ class _RestaurantCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(restaurant.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppTheme.textPrimary)),
+                    Text(restaurant.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppTheme.textPrimary), maxLines: 1, overflow: TextOverflow.ellipsis),
                     const SizedBox(height: 2),
-                    Text(restaurant.cuisine, style: const TextStyle(fontSize: 13, color: AppTheme.textSecondary)),
+                    Text(restaurant.cuisine, style: const TextStyle(fontSize: 13, color: AppTheme.textSecondary), maxLines: 1, overflow: TextOverflow.ellipsis),
                     const SizedBox(height: 8),
-                    Row(
+                    Wrap(
+                      spacing: 10,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
-                        const Icon(Icons.star, size: 13, color: Color(0xFFF4A261)),
-                        const SizedBox(width: 3),
-                        Text(restaurant.rating.toString(), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
-                        const SizedBox(width: 10),
-                        Icon(Icons.access_time, size: 13, color: AppTheme.textSecondary),
-                        const SizedBox(width: 3),
-                        Text('25 min', style: TextStyle(fontSize: 12, color: AppTheme.textSecondary)),
-                        const SizedBox(width: 10),
-                        Icon(Icons.delivery_dining, size: 13, color: AppTheme.textSecondary),
-                        const SizedBox(width: 3),
-                        Text('Free', style: TextStyle(fontSize: 12, color: AppTheme.textSecondary)),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.star, size: 13, color: Color(0xFFF4A261)),
+                            const SizedBox(width: 3),
+                            Text(restaurant.rating.toString(), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                          ],
+                        ),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.access_time, size: 13, color: AppTheme.textSecondary),
+                            const SizedBox(width: 3),
+                            Text('25 min', style: TextStyle(fontSize: 12, color: AppTheme.textSecondary)),
+                          ],
+                        ),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.delivery_dining, size: 13, color: AppTheme.textSecondary),
+                            const SizedBox(width: 3),
+                            Text('Free', style: TextStyle(fontSize: 12, color: AppTheme.textSecondary)),
+                          ],
+                        ),
                       ],
                     ),
                   ],
